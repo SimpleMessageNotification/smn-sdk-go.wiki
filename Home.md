@@ -21,22 +21,22 @@ go get -u github.com/SimpleMessageNotification/smn-sdk-go/smn-sdk-go
 package main
 
 import (
-	"smn-sdk-go/client"
+	"github.com/smn-sdk-go/smn-sdk-go/client"
 	"fmt"
 )
+
 func main() {
-	// init client
-	smnClient , err := client.NewClient(
-                            "youUserName", 
-                            "youDomainName", 
-                            "youPassword", 
-                            "cn-north-1"
-        )
+	// init client, you can init client only once
+	smnClient, err := client.NewClient(
+		"liuqiangqiang",
+		"liuqiangqiang",
+		"lj@19871114",
+		"cn-north-1")
 	if err != nil {
 		panic(err)
 	}
 
-        request := smnClient.NewSmsPublishRequest()
+	request := smnClient.NewSmsPublishRequest()
 	request.EndPoint = "+8613688807587"
 	request.SignId = "6be340e91e5241e4b5d85837e6709104"
 	request.Message = "您的验证码是:1234，请查收"
