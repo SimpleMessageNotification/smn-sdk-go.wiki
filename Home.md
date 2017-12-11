@@ -12,7 +12,7 @@ go get -u github.com/SimpleMessageNotification/smn-sdk-go/smn-sdk-go
 
 # 开始使用
 以下这个代码示例向您展示了调用SMN服务SDK 的 3 个主要步骤：
-* 创建服务实例
+* 创建服务client实例
 * 设置配置对象和请求对象
 * 发送请求并处理
 
