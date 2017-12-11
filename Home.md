@@ -18,7 +18,36 @@ go get -u github.com/SimpleMessageNotification/smn-sdk-go/smn-sdk-go
 
 ## 发送短信样例
 ```
+package main
 
+import (
+	"smn-sdk-go/client"
+	"fmt"
+)
+func main() {
+	// init client
+	smnClient , err := client.NewClient("youUserName", "youDomainName", "youPassword", "cn-north-1")
+	if err != nil {
+		panic(err)
+	}
+
+        request := smnClient.NewSmsPublishRequest()
+	request.EndPoint = "+8613688807587"
+	request.SignId = "6be340e91e5241e4b5d85837e6709104"
+	request.Message = "您的验证码是:1234，请查收"
+	response, err := smnClient.SmsPublish(request)
+
+	if err != nil {
+		fmt.Println("the request is error ", err)
+		return
+	}
+
+	if !response.IsSuccess() {
+		fmt.Printf("%#v\n", response.ErrorResponse)
+		return
+	}
+
+	fmt.Printf("%#v\n", response)
 ```
 # API参考
 API或输入参数相关问题，请查阅[API文档](http://support.hwclouds.com/api-smn/zh-cn_topic_0036017317.html)
