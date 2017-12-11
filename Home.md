@@ -26,7 +26,12 @@ import (
 )
 func main() {
 	// init client
-	smnClient , err := client.NewClient("youUserName", "youDomainName", "youPassword", "cn-north-1")
+	smnClient , err := client.NewClient(
+                            "youUserName", 
+                            "youDomainName", 
+                            "youPassword", 
+                            "cn-north-1"
+        )
 	if err != nil {
 		panic(err)
 	}
