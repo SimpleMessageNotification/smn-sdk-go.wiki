@@ -37,8 +37,8 @@ func main() {
 	}
 
 	request := smnClient.NewSmsPublishRequest()
-	request.EndPoint = "+8613688807587"
-	request.SignId = "6be340e91e5241e4b5d85837e6709104"
+	request.EndPoint = "+86136*****587"
+	request.SignId = "6be340e91e524******85837e6709104"
 	request.Message = "您的验证码是:1234，请查收"
 	response, err := smnClient.SmsPublish(request)
 
