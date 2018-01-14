@@ -28,10 +28,10 @@ import (
 func main() {
 	// init client, you can init client only once
 	smnClient, err := client.NewClient(
-		"youUsername",
-		"youDomainName",
-		"youPassword",
-		"youRegionName")
+		"YourAccountUserName",
+		"YourAccountDomainName",
+		"YourAccountPassword",
+		"YourRegionName")
 	if err != nil {
 		panic(err)
 	}
